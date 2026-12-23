@@ -6,7 +6,15 @@ CARDIORA is a premium healthcare website frontend built by [Zain Ul Abidin](http
 
 > **Honest scope:** CARDIORA is a portfolio demo, not a real clinic. Doctor profiles, services and contact details are clearly labelled sample/demo content. The appointment form is a **demo request** stored only in the visitor's browser — it does not make a real booking. Articles are general information only, never medical advice, diagnosis or treatment. There are no testimonials, ratings or patient numbers anywhere.
 
-<!-- Screenshots: add after production deploy (hero, services + search, demo appointment form + success state, article view, mobile view). -->
+## Screenshots
+
+![Desktop](docs/screenshots/desktop-main.png)
+
+![Feature view](docs/screenshots/desktop-feature.png)
+
+![Mobile](docs/screenshots/mobile-main.png)
+
+
 
 ## Features
 
