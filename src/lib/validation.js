@@ -4,6 +4,9 @@
 export const LIMITS = {
   nameMin: 2,
   nameMax: 80,
+  emailMax: 254,
+  phoneDigitsMin: 7,
+  phoneDigitsMax: 15, // E.164 maximum
   messageMax: 500,
   maxDaysAhead: 90,
 };
@@ -14,11 +17,20 @@ const PHONE_RE = /^\+?[0-9][0-9\s\-()]{6,19}$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 export function isValidEmail(value) {
-  return EMAIL_RE.test(String(value ?? '').trim());
+  const email = String(value ?? '').trim();
+  if (!email || email.length > LIMITS.emailMax || email.includes('..')) return false;
+  if (!EMAIL_RE.test(email)) return false;
+  const [local, domain] = email.split('@');
+  if (!local || local.startsWith('.') || local.endsWith('.')) return false;
+  // Domain labels must not start/end with a hyphen or be empty.
+  return domain.split('.').every((label) => /^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?$/.test(label));
 }
 
 export function isValidPhone(value) {
-  return PHONE_RE.test(String(value ?? '').trim());
+  const phone = String(value ?? '').trim();
+  if (!PHONE_RE.test(phone)) return false;
+  const digits = phone.replace(/\D/g, '').length;
+  return digits >= LIMITS.phoneDigitsMin && digits <= LIMITS.phoneDigitsMax;
 }
 
 /** Local YYYY-MM-DD for a Date (defaults to now). */
@@ -58,7 +70,8 @@ export function validateAppointment(values = {}, options = {}) {
     doctorId: String(values.doctorId ?? '').trim(),
     date: String(values.date ?? '').trim(),
     time: String(values.time ?? '').trim(),
-    message: String(values.message ?? '').trim(),
+    // Strip control characters (keep ordinary whitespace) from free text.
+    message: String(values.message ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim(),
     consent: values.consent === true,
   };
 
@@ -67,6 +80,7 @@ export function validateAppointment(values = {}, options = {}) {
   if (!cleaned.name) errors.name = 'Please enter your full name.';
   else if (cleaned.name.length < LIMITS.nameMin) errors.name = 'Name looks too short — please enter your full name.';
   else if (cleaned.name.length > LIMITS.nameMax) errors.name = `Name must be ${LIMITS.nameMax} characters or fewer.`;
+  else if (!/\p{L}/u.test(cleaned.name)) errors.name = 'Please enter your name using letters.';
 
   if (!cleaned.email) errors.email = 'Please enter your email address.';
   else if (!isValidEmail(cleaned.email)) errors.email = 'That email address does not look valid.';

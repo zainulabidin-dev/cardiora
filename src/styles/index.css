@@ -334,3 +334,57 @@ a { color: var(--terracotta-deep); }
   .btn, .card { transition: none; }
   .btn:hover, .card:hover { transform: none; }
 }
+
+/* --- Upgrade: hints, summary, saved details, FAQ search --- */
+.field-hint { color: var(--ink-soft); font-size: 0.88rem; margin: 0; }
+.form-error-summary p { margin-bottom: 0.35rem; }
+.form-error-summary ul { margin: 0; padding-left: 1.2rem; }
+.form-error-summary a { color: var(--error); text-underline-offset: 3px; }
+.form-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; }
+.request-summary { margin-top: 1rem; }
+.request-summary__disclaimer {
+  background: var(--clay-soft); border-radius: var(--radius-sm);
+  padding: 0.85rem 1.05rem; font-size: 0.95rem;
+}
+.request-summary__actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.4rem; }
+.request-summary__feedback { color: var(--sage-deep); font-weight: 600; margin-top: 0.7rem; }
+.saved-request summary { cursor: pointer; padding: 0.35rem 0; }
+.saved-request summary:focus-visible { outline: 3px solid var(--terracotta-deep); outline-offset: 3px; }
+main:focus { outline: none; }
+main:focus-visible { outline: 3px solid var(--terracotta-deep); outline-offset: -3px; }
+
+/* Broader reduced-motion: kill all animation/transition, not just named ones */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .skip-link { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .btn, .chip, .card, .faq__item, .appointment-form, .form-success { border: 1px solid ButtonText; }
+  :focus-visible { outline: 3px solid Highlight; }
+}
+
+/* Print: general page print is clean; summary print isolates the summary */
+@media print {
+  .site-header, .site-footer, .nav-toggle, .hero__actions, .toolbar,
+  .no-print, .request-summary__actions, .request-summary__feedback { display: none !important; }
+  body { background: #fff; font-size: 12pt; }
+  .section { padding: 1rem 0; }
+  .card, .appointment-form, .form-success, .faq__item { box-shadow: none; break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+
+  html.printing-summary body * { visibility: hidden; }
+  html.printing-summary .print-summary.is-print-target,
+  html.printing-summary .print-summary.is-print-target * { visibility: visible; }
+  html.printing-summary .print-summary.is-print-target {
+    position: absolute; inset: 0 auto auto 0; width: 100%;
+    padding: 24pt; background: #fff; color: #000;
+  }
+  html.printing-summary .print-summary.is-print-target .no-print { display: none !important; }
+  @page { margin: 18mm; }
+}

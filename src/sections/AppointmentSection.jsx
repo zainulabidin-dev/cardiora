@@ -1,6 +1,7 @@
 import SectionHeading from '../components/SectionHeading.jsx';
 import AppointmentForm from '../components/AppointmentForm.jsx';
 import { formatDate, pluralize } from '../lib/format.js';
+import AppointmentSummary from '../components/AppointmentSummary.jsx';
 
 export default function AppointmentSection({
   services,
@@ -12,6 +13,7 @@ export default function AppointmentSection({
   storageError,
 }) {
   const serviceName = (id) => services.find((s) => s.id === id)?.name ?? id;
+  const doctorName = (id) => doctors.find((d) => d.id === id)?.name;
 
   return (
     <section className="section section--appointment" id="appointment" aria-labelledby="appointment-title">
@@ -26,7 +28,7 @@ export default function AppointmentSection({
           <ul className="appointment-points">
             <li>Choose a sample service and a preferred date within the next 90 days.</li>
             <li>Errors appear next to the field they belong to, in plain language.</li>
-            <li>Saved demo requests stay on your device and can be cleared any time.</li>
+            <li>Saved demo requests stay on your device, can be printed/copied as a summary, and can be cleared any time.</li>
           </ul>
 
           {requests.length ? (
@@ -35,8 +37,18 @@ export default function AppointmentSection({
               <ul>
                 {requests.map((r) => (
                   <li key={r.reference}>
-                    <strong>{r.reference}</strong> — {serviceName(r.serviceId)} on {formatDate(r.date)} at{' '}
-                    {r.time} <span className="badge badge--demo">Demo</span>
+                    <details className="saved-request">
+                      <summary>
+                        <strong>{r.reference}</strong> — {serviceName(r.serviceId)} on{' '}
+                        {formatDate(r.date)} at {r.time}{' '}
+                        <span className="badge badge--demo">Demo</span>
+                      </summary>
+                      <AppointmentSummary
+                        record={r}
+                        serviceName={serviceName(r.serviceId)}
+                        doctorName={r.doctorId ? doctorName(r.doctorId) : undefined}
+                      />
+                    </details>
                   </li>
                 ))}
               </ul>

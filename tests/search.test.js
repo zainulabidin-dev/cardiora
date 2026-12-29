@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { filterArticles, filterDoctors, filterServices, normalize } from '../src/lib/search.js';
-import { articles, doctors, services } from '../src/lib/data.js';
+import { filterArticles, filterDoctors, filterFaqs, filterServices, normalize } from '../src/lib/search.js';
+import { articles, doctors, faqs, services } from '../src/lib/data.js';
 
 test('empty search returns everything', () => {
   assert.equal(filterServices(services).length, services.length);
@@ -33,4 +33,11 @@ test('search and category combine; no match yields an empty list', () => {
 test('normalize strips accents and surrounding space', () => {
   assert.equal(normalize('  Café  '), 'cafe');
   assert.equal(normalize(null), '');
+});
+
+test('FAQ search matches question and answer text, multi-word', () => {
+  assert.equal(filterFaqs(faqs).length, faqs.length);
+  assert.ok(filterFaqs(faqs, { query: 'real clinic' }).some((f) => f.id === 'faq-demo'));
+  assert.ok(filterFaqs(faqs, { query: 'localstorage' }).some((f) => f.id === 'faq-booking'));
+  assert.deepEqual(filterFaqs(faqs, { query: 'zzzz-nothing' }), []);
 });

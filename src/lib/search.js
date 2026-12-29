@@ -35,3 +35,7 @@ export function filterDoctors(doctors, { query = '' } = {}) {
     matchesQuery([doctor.name, doctor.role, doctor.focus, doctor.languages], query),
   );
 }
+
+export function filterFaqs(faqs, { query = '' } = {}) {
+  return faqs.filter((faq) => matchesQuery([faq.question, faq.answer], query));
+}

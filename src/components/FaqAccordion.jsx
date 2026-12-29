@@ -1,7 +1,12 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export default function FaqAccordion({ faqs }) {
   const [openId, setOpenId] = useState(faqs[0]?.id ?? null);
+
+  // When search filters the open item out, open the first visible answer.
+  useEffect(() => {
+    if (faqs.length && !faqs.some((f) => f.id === openId)) setOpenId(faqs[0].id);
+  }, [faqs, openId]);
 
   return (
     <div className="faq">

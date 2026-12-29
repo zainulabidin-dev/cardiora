@@ -6,15 +6,7 @@ CARDIORA is a premium healthcare website frontend built by [Zain Ul Abidin](http
 
 > **Honest scope:** CARDIORA is a portfolio demo, not a real clinic. Doctor profiles, services and contact details are clearly labelled sample/demo content. The appointment form is a **demo request** stored only in the visitor's browser — it does not make a real booking. Articles are general information only, never medical advice, diagnosis or treatment. There are no testimonials, ratings or patient numbers anywhere.
 
-## Screenshots
-
-![Desktop](docs/screenshots/desktop-main.png)
-
-![Feature view](docs/screenshots/desktop-feature.png)
-
-![Mobile](docs/screenshots/mobile-main.png)
-
-
+<!-- Screenshots: add after production deploy (hero, services + search, demo appointment form + success state, article view, mobile view). -->
 
 ## Features
 
@@ -22,12 +14,13 @@ CARDIORA is a premium healthcare website frontend built by [Zain Ul Abidin](http
 - **Services with search + category filters** — live result counts, accessible filter chips, friendly empty state with reset
 - **Doctors section** — fictional profiles explicitly labelled "Sample / demo profile"; no invented ratings or patient counts
 - **Demo appointment request form** — full validation (name, email, optional phone, service, optional doctor, future date within 90 days, time slot, message length, explicit demo consent), inline plain-language errors, focus moved to the first invalid field, pending state, and an honest success screen ("This is not a real booking") with a demo reference
-- **Local persistence** — demo requests saved in `localStorage`, listed in the appointment section, clearable any time; corrupt stored data is handled defensively
+- **Local persistence + summary/print** — demo requests saved in `localStorage`, listed in the appointment section as expandable summaries, clearable any time; corrupt stored data is handled defensively. Each summary (success screen and saved list) can be **printed** (print stylesheet isolates the summary), **copied**, or **downloaded as .txt** — always headed with the demo / not-a-real-booking disclaimer
 - **Health articles** — searchable/filterable list plus a readable article view with focus management, back navigation and a medical disclaimer on every article
-- **FAQ accordion** — accessible buttons with `aria-expanded` / `aria-controls`, answering the demo-scope questions up front
+- **FAQ search + accordion** — live search over questions and answers with an `aria-live` result count, clear/empty states, and accessible accordion buttons (`aria-expanded` / `aria-controls`), answering the demo-scope questions up front
 - **Contact section + footer** — sample contact details labelled as such, emergency guidance, full demo disclaimer
 - **Loading / empty / error states** — content loads through an async boundary (`useContent`) so all three states are real UI, with retry on error
-- **Responsive + accessible** — skip link, labelled controls, `aria-live` result counts, visible focus states, mobile navigation, single-column layouts on small screens
+- **Responsive + accessible** — skip link to a focusable `<main>`, labelled controls with hints wired via `aria-describedby`, linked error summary that focuses the field, `aria-live` result counts, visible `:focus-visible` states, Escape closes the mobile nav and returns focus, JS smooth-scrolling and all CSS animation respect `prefers-reduced-motion`, forced-colors support, single-column layouts on small screens
+- **SEO / social / schema** — demo-labelled title/description, Open Graph + Twitter card meta with a 1200×630 `og-image.svg`, `robots.txt`, and JSON-LD (`WebSite` + `WebPage` + `FAQPage` matching the visible FAQs; deliberately **no** `MedicalClinic`/`Physician` schema — this is not a real clinic). Absolute canonical/`og:url` are added once the deployed domain is confirmed
 
 ## Stack
 
@@ -44,7 +37,9 @@ CARDIORA is a premium healthcare website frontend built by [Zain Ul Abidin](http
 cardiora/
 ├── index.html                 # entry page, meta + title
 ├── public/
-│   └── favicon.svg            # heartbeat-mark favicon
+│   ├── favicon.svg            # heartbeat-mark favicon
+│   ├── og-image.svg           # 1200×630 social card (demo-labelled)
+│   └── robots.txt
 ├── src/
 │   ├── main.jsx               # React root
 │   ├── App.jsx                # shell: header, view switching, loading/error states
@@ -54,9 +49,11 @@ cardiora/
 │   ├── views/                 # HomeView (composed sections), ArticleView (reader)
 │   ├── hooks/                 # useContent (async content states), useDemoRequests (localStorage)
 │   ├── lib/                   # data.js (labelled sample content), validation.js,
-│   │                          # search.js, storage.js, format.js — pure, unit-tested
+│   │                          # search.js, storage.js, summary.js, motion.js,
+│   │                          # format.js — pure, unit-tested
 │   └── styles/                # index.css — cream/sage/terracotta design system
-├── tests/                     # validation, search, storage + content-honesty tests
+├── tests/                     # validation, search/FAQ, storage, summary,
+│                              # SEO/schema + content-honesty tests (25)
 └── docs/                      # architecture and deployment notes
 ```
 
@@ -81,7 +78,7 @@ No environment variables are required. `.env.example` documents the reserved `VI
 ## Tests and build
 
 ```bash
-npm test        # node:test — form validation, search/filter, storage, content honesty
+npm test        # node:test (25) — validation, search/FAQ, storage, summary, SEO/schema, honesty
 npm run check   # syntax-check the pure lib modules
 npm run build   # production build into dist/
 npm run preview # serve the production build locally (http://localhost:4173)

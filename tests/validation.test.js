@@ -98,3 +98,15 @@ test('date helpers round-trip and reject impossible dates', () => {
   assert.equal(parseDateString('2026-13-01'), null);
   assert.equal(parseDateString('garbage'), null);
 });
+
+test('stricter email, phone digit-count, name-letter and control-char rules', () => {
+  assert.equal(isValidEmail('a..b@example.com'), false);
+  assert.equal(isValidEmail('.a@example.com'), false);
+  assert.equal(isValidEmail('a@-example.com'), false);
+  assert.equal(isValidEmail(`${'a'.repeat(250)}@example.com`), false);
+  assert.equal(isValidPhone('123456'), false); // too few digits
+  assert.equal(isValidPhone('+1234567890123456'), false); // > E.164 max
+  assert.ok(validateAppointment({ ...validValues, name: '123 456' }, options).errors.name);
+  const cleaned = validateAppointment({ ...validValues, message: 'hi\u0007 there' }, options);
+  assert.equal(cleaned.cleaned.message, 'hi there');
+});

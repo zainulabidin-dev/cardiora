@@ -3,13 +3,107 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="CARDIORA — a premium healthcare website concept. Care, presented calmly. Demo frontend with sample content; not a real clinic and not medical advice." />
+    <title>CARDIORA — Care, presented calmly. (Demo)</title>
+    <meta name="description" content="CARDIORA — a premium healthcare website concept. Care, presented calmly. Demo frontend with sample doctors and a demo appointment request flow; not a real clinic, not a real booking, and not medical advice." />
+    <meta name="author" content="Zain Ul Abidin" />
+    <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#faf6ef" />
+    <!-- Absolute canonical / og:url intentionally omitted until the deployed
+         domain is confirmed; add them (and make og:image absolute) at deploy. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CARDIORA" />
+    <meta property="og:title" content="CARDIORA — Care, presented calmly. (Demo)" />
+    <meta property="og:description" content="CARDIORA — a premium healthcare website concept. Care, presented calmly. Demo frontend with sample doctors and a demo appointment request flow; not a real clinic, not a real booking, and not medical advice." />
+    <meta property="og:image" content="/og-image.svg" />
+    <meta property="og:image:alt" content="CARDIORA demo — Care, presented calmly. Sample content, not a real clinic." />
+    <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CARDIORA — Care, presented calmly. (Demo)" />
+    <meta name="twitter:description" content="CARDIORA — a premium healthcare website concept. Care, presented calmly. Demo frontend with sample doctors and a demo appointment request flow; not a real clinic, not a real booking, and not medical advice." />
+    <meta name="twitter:image" content="/og-image.svg" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>CARDIORA — Care, presented calmly.</title>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "CARDIORA",
+      "alternateName": "CARDIORA — Care, presented calmly.",
+      "description": "CARDIORA — a premium healthcare website concept. Care, presented calmly. Demo frontend with sample doctors and a demo appointment request flow; not a real clinic, not a real booking, and not medical advice.",
+      "inLanguage": "en",
+      "author": {
+        "@type": "Person",
+        "name": "Zain Ul Abidin",
+        "url": "https://zain-studio-omega.vercel.app"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "name": "CARDIORA — Care, presented calmly.",
+      "description": "CARDIORA — a premium healthcare website concept. Care, presented calmly. Demo frontend with sample doctors and a demo appointment request flow; not a real clinic, not a real booking, and not medical advice.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "CARDIORA"
+      },
+      "about": {
+        "@type": "Thing",
+        "name": "Healthcare website frontend demo with sample content"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is CARDIORA a real clinic?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. CARDIORA is a portfolio frontend concept built to demonstrate premium healthcare web design and development. All doctor profiles, services and contact details on this page are clearly labelled sample/demo content."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the appointment form book a real appointment?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The form is a demo request only. It validates your input and saves the request in your own browser (localStorage) so you can see the success state. Nothing is sent anywhere, and no real booking is made."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I get medical advice from this website?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Articles here are general information only and are not medical advice, diagnosis or treatment. For personal health concerns, speak to a qualified clinician; for urgent symptoms, contact your local emergency services."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens to the details I type into the form?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They stay in your browser. Demo requests are stored locally on your device so the success screen can show them, and you can clear them at any time from the appointment section. No data leaves your device."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What would a real version of this site need?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A secure backend with authenticated booking, verified clinician profiles, privacy-compliant data handling, and clinical governance for content. The docs in this project outline that path honestly."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>CARDIORA is a demo frontend and needs JavaScript. It is not a real clinic and offers no medical advice or real booking.</noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

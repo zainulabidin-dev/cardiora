@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { TIME_SLOTS } from '../lib/data.js';
 import { LIMITS, toDateString, validateAppointment } from '../lib/validation.js';
-import { formatDate } from '../lib/format.js';
+import AppointmentSummary from './AppointmentSummary.jsx';
 
 const EMPTY = {
   name: '',
@@ -102,16 +102,11 @@ export default function AppointmentForm({ services, doctors, preselectedServiceI
           sent to a clinic and no appointment exists. The request below is stored only in this
           browser so you can see the complete flow.
         </p>
-        <dl className="form-success__details">
-          <div><dt>Demo reference</dt><dd>{submitted.reference}</dd></div>
-          <div><dt>Service</dt><dd>{serviceName(submitted.serviceId)} (sample)</dd></div>
-          {submitted.doctorId ? (
-            <div><dt>Preferred doctor</dt><dd>{doctorName(submitted.doctorId)} (sample profile)</dd></div>
-          ) : null}
-          <div><dt>Preferred date</dt><dd>{formatDate(submitted.date)}</dd></div>
-          <div><dt>Preferred time</dt><dd>{submitted.time}</dd></div>
-          <div><dt>Email</dt><dd>{submitted.email}</dd></div>
-        </dl>
+        <AppointmentSummary
+          record={submitted}
+          serviceName={serviceName(submitted.serviceId)}
+          doctorName={submitted.doctorId ? doctorName(submitted.doctorId) : undefined}
+        />
         {storageError ? <p className="field-error">{storageError}</p> : null}
         <button type="button" className="btn btn--primary" onClick={() => setSubmitted(null)}>
           Make another demo request
@@ -120,10 +115,14 @@ export default function AppointmentForm({ services, doctors, preselectedServiceI
     );
   }
 
+  const HINTS = { phone: 'appt-phone-hint', date: 'appt-date-hint', message: 'appt-message-hint' };
   const fieldProps = (field) => ({
     id: `appt-${field}`,
-    'aria-invalid': errors[field] ? true : undefined,
-    'aria-describedby': errors[field] ? `appt-${field}-error` : undefined,
+    'aria-invalid': errors[field] && touched[field] ? true : undefined,
+    'aria-describedby':
+      [HINTS[field], errors[field] && touched[field] ? `appt-${field}-error` : null]
+        .filter(Boolean)
+        .join(' ') || undefined,
     onBlur: () => blur(field),
   });
 
@@ -145,9 +144,28 @@ export default function AppointmentForm({ services, doctors, preselectedServiceI
       </p>
 
       {errorCount > 0 ? (
-        <p className="form-error-summary" role="alert" ref={firstErrorRef}>
-          Please fix {errorCount} {errorCount === 1 ? 'field' : 'fields'} highlighted below.
-        </p>
+        <div className="form-error-summary" role="alert" ref={firstErrorRef}>
+          <p>
+            Please fix {errorCount} {errorCount === 1 ? 'field' : 'fields'} highlighted below:
+          </p>
+          <ul>
+            {Object.keys(EMPTY)
+              .filter((field) => errors[field] && touched[field])
+              .map((field) => (
+                <li key={field}>
+                  <a
+                    href={`#appt-${field}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      document.getElementById(`appt-${field}`)?.focus();
+                    }}
+                  >
+                    {errors[field]}
+                  </a>
+                </li>
+              ))}
+          </ul>
+        </div>
       ) : null}
 
       <div className="form-grid">
@@ -156,7 +174,7 @@ export default function AppointmentForm({ services, doctors, preselectedServiceI
           <input
             {...fieldProps('name')}
             type="text"
-            autoComplete="name"
+            autoComplete="name" required aria-required="true" autoCapitalize="words" maxLength={LIMITS.nameMax + 20}
             value={values.name}
             onChange={(e) => update('name', e.target.value)}
             placeholder="e.g. Zain Ul Abidin"
@@ -169,7 +187,7 @@ export default function AppointmentForm({ services, doctors, preselectedServiceI
           <input
             {...fieldProps('email')}
             type="email"
-            autoComplete="email"
+            autoComplete="email" required aria-required="true" inputMode="email" spellCheck={false}
             value={values.email}
             onChange={(e) => update('email', e.target.value)}
             placeholder="you@example.com"
@@ -182,11 +200,12 @@ export default function AppointmentForm({ services, doctors, preselectedServiceI
           <input
             {...fieldProps('phone')}
             type="tel"
-            autoComplete="tel"
+            autoComplete="tel" inputMode="tel" aria-describedby={fieldProps('phone')['aria-describedby']}
             value={values.phone}
             onChange={(e) => update('phone', e.target.value)}
             placeholder="+92 300 0000000"
           />
+          <p className="field-hint" id="appt-phone-hint">Optional. 7–15 digits, optional leading +.</p>
           <ErrorText field="phone" />
         </div>
 
@@ -195,6 +214,8 @@ export default function AppointmentForm({ services, doctors, preselectedServiceI
           <select
             {...fieldProps('serviceId')}
             value={values.serviceId}
+            required
+            aria-required="true"
             onChange={(e) => update('serviceId', e.target.value)}
           >
             <option value="">Choose a sample service…</option>
@@ -232,14 +253,17 @@ export default function AppointmentForm({ services, doctors, preselectedServiceI
             min={today}
             max={maxDate}
             value={values.date}
+            required
+            aria-required="true"
             onChange={(e) => update('date', e.target.value)}
           />
+          <p className="field-hint" id="appt-date-hint">Today or within the next {LIMITS.maxDaysAhead} days (demo).</p>
           <ErrorText field="date" />
         </div>
 
         <div className="field">
           <label htmlFor="appt-time">Preferred time *</label>
-          <select {...fieldProps('time')} value={values.time} onChange={(e) => update('time', e.target.value)}>
+          <select {...fieldProps('time')} required aria-required="true" value={values.time} onChange={(e) => update('time', e.target.value)}>
             <option value="">Choose a time…</option>
             {TIME_SLOTS.map((slot) => (
               <option key={slot} value={slot}>
@@ -261,6 +285,9 @@ export default function AppointmentForm({ services, doctors, preselectedServiceI
             onChange={(e) => update('message', e.target.value)}
             placeholder="General context only — please do not share sensitive medical details in this demo."
           />
+          <p className="field-hint" id="appt-message-hint">
+            Optional, {values.message.length}/{LIMITS.messageMax} characters. No sensitive medical details.
+          </p>
           <ErrorText field="message" />
         </div>
       </div>
@@ -270,6 +297,8 @@ export default function AppointmentForm({ services, doctors, preselectedServiceI
           <input
             {...fieldProps('consent')}
             type="checkbox"
+            required
+            aria-required="true"
             checked={values.consent}
             onChange={(e) => update('consent', e.target.checked)}
           />
@@ -281,9 +310,24 @@ export default function AppointmentForm({ services, doctors, preselectedServiceI
         <ErrorText field="consent" />
       </div>
 
-      <button type="submit" className="btn btn--primary btn--large" disabled={submitting} aria-live="polite">
-        {submitting ? 'Saving demo request…' : 'Submit demo request'}
-      </button>
+      <div className="form-actions">
+        <button type="submit" className="btn btn--primary btn--large" disabled={submitting} aria-live="polite">
+          {submitting ? 'Saving demo request…' : 'Submit demo request'}
+        </button>
+        <button
+          type="button"
+          className="btn btn--ghost"
+          disabled={submitting}
+          onClick={() => {
+            setValues(EMPTY);
+            setErrors({});
+            setTouched({});
+            document.getElementById('appt-name')?.focus();
+          }}
+        >
+          Clear form
+        </button>
+      </div>
     </form>
   );
 }

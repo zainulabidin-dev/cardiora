@@ -6,6 +6,7 @@ import HomeView from './views/HomeView.jsx';
 import ArticleView from './views/ArticleView.jsx';
 import { useContent } from './hooks/useContent.js';
 import { useDemoRequests } from './hooks/useDemoRequests.js';
+import { preferredScrollBehavior } from './lib/motion.js';
 
 export default function App() {
   const { status, data, error, reload } = useContent();
@@ -15,12 +16,12 @@ export default function App() {
 
   const goHome = useCallback(() => {
     setOpenArticleId(null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: preferredScrollBehavior() });
   }, []);
 
   const requestService = useCallback((serviceId) => {
     setPreselectedServiceId(serviceId);
-    document.getElementById('appointment')?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('appointment')?.scrollIntoView({ behavior: preferredScrollBehavior() });
   }, []);
 
   const openArticle = data?.articles.find((a) => a.id === openArticleId) ?? null;
@@ -31,7 +32,7 @@ export default function App() {
         Skip to main content
       </a>
       <Header onHome={goHome} />
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         {status === 'loading' ? (
           <div className="container section">
             <LoadingState label="Preparing calm care content…" />
@@ -46,7 +47,7 @@ export default function App() {
             onBack={() => {
               setOpenArticleId(null);
               requestAnimationFrame(() =>
-                document.getElementById('articles')?.scrollIntoView({ behavior: 'smooth' }),
+                document.getElementById('articles')?.scrollIntoView({ behavior: preferredScrollBehavior() }),
               );
             }}
           />

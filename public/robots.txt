@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+# No Sitemap line until the deployed domain is confirmed.

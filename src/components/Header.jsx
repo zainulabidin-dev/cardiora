@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 const LINKS = [
   { href: '#services', label: 'Services' },
@@ -10,9 +10,18 @@ const LINKS = [
 
 export default function Header({ onHome }) {
   const [open, setOpen] = useState(false);
+  const toggleRef = useRef(null);
 
   return (
-    <header className="site-header">
+    <header
+      className="site-header"
+      onKeyDown={(e) => {
+        if (e.key === 'Escape' && open) {
+          setOpen(false);
+          toggleRef.current?.focus();
+        }
+      }}
+    >
       <div className="container site-header__inner">
         <a
           className="brand"
@@ -38,6 +47,7 @@ export default function Header({ onHome }) {
         <button
           type="button"
           className="nav-toggle"
+          ref={toggleRef}
           aria-expanded={open}
           aria-controls="primary-nav"
           onClick={() => setOpen((v) => !v)}
