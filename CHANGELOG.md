@@ -1,5 +1,9 @@
 # Changelog
 
+## QA responsive fix — 2026-12-29
+
+- Fixed primary nav overflowing 14px at 768px tablet width: tighter nav gap/button padding under 900px. Verified by live CSS injection; local fix pending push/deploy.
+
 ## 1.1.0 — 2026-12-29
 - Appointment request summary: printable (isolated print stylesheet), copyable and downloadable (.txt) demo summary on the success screen and for each saved request — always with the not-a-real-booking disclaimer.
 - FAQ live search (question + answer) with aria-live count, clear and empty states; accordion stays valid under filtering.

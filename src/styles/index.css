@@ -450,3 +450,10 @@ main:focus-visible { outline: 3px solid var(--rose-deep); outline-offset: -3px; 
   html.printing-summary .print-summary.is-print-target .no-print { display: none !important; }
   @page { margin: 18mm; }
 }
+
+/* QA audit phase 2 (2026-12-29): primary nav overflowed by 14px at 768px
+   (mobile nav breakpoint is 760px). Tighten nav spacing under 900px. */
+@media (max-width: 900px) {
+  .primary-nav ul { gap: 0.9rem; }
+  .primary-nav a.btn { padding: 0.5rem 0.8rem; }
+}
