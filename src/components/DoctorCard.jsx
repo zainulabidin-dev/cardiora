@@ -1,6 +1,6 @@
 export default function DoctorCard({ doctor }) {
   return (
-    <article className="card doctor-card">
+    <article className="card doctor-card" data-tilt>
       <div className="doctor-card__avatar" aria-hidden="true">
         {doctor.initials}
       </div>

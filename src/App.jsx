@@ -1,4 +1,5 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { initTilt } from './lib/tilt.js';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import { ErrorState, LoadingState } from './components/StatusMessage.jsx';
@@ -13,6 +14,7 @@ export default function App() {
   const { requests, saveRequest, clearRequests, storageError } = useDemoRequests();
   const [openArticleId, setOpenArticleId] = useState(null);
   const [preselectedServiceId, setPreselectedServiceId] = useState('');
+  useEffect(() => initTilt(), []);
 
   const goHome = useCallback(() => {
     setOpenArticleId(null);

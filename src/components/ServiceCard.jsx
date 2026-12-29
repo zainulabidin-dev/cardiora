@@ -1,6 +1,6 @@
 export default function ServiceCard({ service, onRequest }) {
   return (
-    <article className="card service-card">
+    <article className="card service-card" data-tilt>
       <p className="card__tag">{service.category}</p>
       <h3>{service.name}</h3>
       <p>{service.summary}</p>

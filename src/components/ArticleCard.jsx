@@ -1,6 +1,6 @@
 export default function ArticleCard({ article, onOpen }) {
   return (
-    <article className="card article-card">
+    <article className="card article-card" data-tilt>
       <p className="card__tag">
         {article.category} · {article.readTime}
       </p>

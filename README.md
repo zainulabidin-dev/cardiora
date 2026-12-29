@@ -2,7 +2,7 @@
 
 **Care, presented calmly.**
 
-CARDIORA is a premium healthcare website frontend built by [Zain Ul Abidin](https://zain-studio-omega.vercel.app) with React and Vite. It presents services, (sample) doctors, health articles and a demo appointment request flow in a calm cream / sage / terracotta organic design with a heartbeat-line motif.
+CARDIORA is a premium healthcare website frontend built by [Zain Ul Abidin](https://zain-studio-omega.vercel.app) with React and Vite. It presents services, (sample) doctors, health articles and a demo appointment request flow in a calm ivory / pine-teal / rose-copper "Calm Atrium" design — arch shapes, layered glass, gentle CSS 3D tilt cards, hero parallax and a heartbeat-line motif (motion disabled under `prefers-reduced-motion`).
 
 > **Honest scope:** CARDIORA is a portfolio demo, not a real clinic. Doctor profiles, services and contact details are clearly labelled sample/demo content. The appointment form is a **demo request** stored only in the visitor's browser — it does not make a real booking. Articles are general information only, never medical advice, diagnosis or treatment. There are no testimonials, ratings or patient numbers anywhere.
 
@@ -10,7 +10,7 @@ CARDIORA is a premium healthcare website frontend built by [Zain Ul Abidin](http
 
 ## Features
 
-- **Calm premium hero** — organic blob shapes, serif display type, animated heartbeat-line motif (respects `prefers-reduced-motion`)
+- **Calm premium hero** — arch shapes, parallax blobs, a tilting glass hero card, serif display type, animated heartbeat-line motif (respects `prefers-reduced-motion`)
 - **Services with search + category filters** — live result counts, accessible filter chips, friendly empty state with reset
 - **Doctors section** — fictional profiles explicitly labelled "Sample / demo profile"; no invented ratings or patient counts
 - **Demo appointment request form** — full validation (name, email, optional phone, service, optional doctor, future date within 90 days, time slot, message length, explicit demo consent), inline plain-language errors, focus moved to the first invalid field, pending state, and an honest success screen ("This is not a real booking") with a demo reference
@@ -51,7 +51,7 @@ cardiora/
 │   ├── lib/                   # data.js (labelled sample content), validation.js,
 │   │                          # search.js, storage.js, summary.js, motion.js,
 │   │                          # format.js — pure, unit-tested
-│   └── styles/                # index.css — cream/sage/terracotta design system
+│   └── styles/                # index.css — Calm Atrium design system
 ├── tests/                     # validation, search/FAQ, storage, summary,
 │                              # SEO/schema + content-honesty tests (25)
 └── docs/                      # architecture and deployment notes

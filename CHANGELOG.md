@@ -13,3 +13,7 @@
 
 ## 2026-12-29 (Infra)
 - Added MIT `LICENSE` and GitHub Actions CI (`.github/workflows/ci.yml`: install, test, check/build as applicable). Not pushed/deployed in this change.
+
+## 2026-12-29 — Premium UI redesign
+
+- Calm Atrium premium redesign: ivory/pine-teal/rose identity, arch hero card with gentle 3D tilt, parallax blobs, card tilt/glow, micro-interactions, reduced-motion + responsive + print preserved.
