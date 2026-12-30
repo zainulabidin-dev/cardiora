@@ -34,10 +34,23 @@ export default function AppointmentSummary({ record, serviceName, doctorName }) 
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(text);
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const field = document.createElement('textarea');
+        field.value = text;
+        field.setAttribute('readonly', '');
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+        const copied = document.execCommand('copy');
+        field.remove();
+        if (!copied) throw new Error('Clipboard unavailable');
+      }
       setFeedback('Demo summary copied to your clipboard.');
     } catch {
-      setFeedback('Copy was blocked by the browser — use Download or Print instead.');
+      setFeedback('Copy is unavailable in this browser — use Download or Print instead.');
     }
   };
 
